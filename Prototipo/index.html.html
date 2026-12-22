@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ropero: ropa con segunda vida</title>
+<meta name="claude:search" content="Prototipo de Ropero, una tienda web para comprar, vender e intercambiar ropa usada en Ecuador. Permite filtrar prendas, ofertar, publicar y simular un pedido con pago protegido. Colores azul, rojo, blanco y verde.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#eef2ff;--tx:#10173a;--az:#1c3fbd;--ro:#d92d3a;--ve:#0d8050;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1230;--card:#18214a;--tx:#f2f4ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1230;--card:#18214a;--tx:#f2f4ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+nav{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem 5vw;background:var(--az)}
+nav a{color:#fff;text-decoration:none;font-weight:600}nav b{margin-right:auto;color:#fff;font-size:1.3rem}
+header{background:var(--az);color:#fff;padding:3rem 5vw 0;overflow:hidden}
+.riel{border-top:8px solid #fff;display:flex;justify-content:space-around;margin-top:2.5rem;height:190px}
+.p{width:120px;height:120px;clip-path:polygon(30% 0,42% 10%,58% 10%,70% 0,100% 18%,88% 40%,76% 33%,78% 100%,22% 100%,24% 33%,12% 40%,0 18%)}
+.riel .p{margin-top:28px;transform-origin:top;transition:transform .4s}.riel .p:hover{transform:rotate(9deg) scale(1.08)}
+section{padding:3.5rem 5vw}.alt{background:var(--card)}
+.g{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.item{background:var(--card);border-radius:4px 28px 4px 4px;padding:1.2rem;border-top:6px solid var(--c)}
+.item .p{margin:0 auto 1rem;background:var(--c)}
+input,select,textarea,button{font:inherit;padding:.65rem .8rem;border-radius:8px;border:2px solid var(--az);background:var(--bg);color:var(--tx);max-width:100%}
+button{background:var(--ro);border-color:var(--ro);color:#fff;font-weight:600;cursor:pointer}
+button.v{background:var(--ve);border-color:var(--ve)}
+:focus-visible{outline:3px solid var(--ve);outline-offset:2px}
+.f{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.5rem;align-items:center}
+ol{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}
+li.s{padding:.3rem .8rem;border:2px solid var(--az);border-radius:99px}li.on{background:var(--ve);border-color:var(--ve);color:#fff}
+dialog{background:var(--bg);color:var(--tx);border:4px solid var(--az);border-radius:16px;width:min(480px,92vw)}
+.msg{font-weight:600;min-height:1.5em}
+footer{background:var(--ro);color:#fff;padding:2rem 5vw}
+.oculto{display:none!important}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}nav a[aria-current]{border-bottom:3px solid #fff}
+header{min-height:80vh}main,footer{clear:both}
+section{min-height:80vh}
+section>h2{margin:-3.5rem -5vw 2.5rem;padding:4rem 5vw;color:#fff}
+#catalogo>h2{background:var(--ro);clip-path:polygon(0 0,100% 0,100% 75%,0 100%)}
+#catalogo .item{text-align:center}
+#pedido>h2{background:var(--ve);border-radius:0 0 50% 50%/0 0 35% 35%;text-align:center}
+#pedido ol{flex-direction:column;max-width:420px;margin:1.5rem auto}#pedido li.s{border-radius:8px;padding:.8rem 1rem}
+#ped{max-width:640px;margin:auto;text-align:center}#ped .f{justify-content:center}
+#vender>h2{background:repeating-linear-gradient(135deg,#c1222f 0 24px,#d92d3a 24px 48px)}
+#pub{display:flex;flex-direction:column;max-width:520px;margin:auto;padding:2rem;border:3px dashed var(--ro);border-radius:24px}#mp{text-align:center}
+#cuenta>h2{background:var(--az);border-bottom:14px solid var(--ve)}
+#reg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:680px;padding:1.5rem;background:var(--bg);border-left:10px solid var(--az);border-radius:8px}
+#confianza>h2{background:#10173a;border-bottom:14px solid var(--ro)}
+#confianza .g{grid-template-columns:1fr;max-width:760px;margin:auto}#confianza .item{border-top:0;border-left:14px solid var(--c);border-radius:8px}
+</style>
+</head>
+<body>
+<nav><b>Ropero</b><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#vender">Vender</a><a href="#pedido">Mi pedido</a><a href="#cuenta">Mi cuenta</a><a href="#confianza">Seguridad</a></nav>
+<header id="inicio">
+<h1>Tu ropa merece<br>otra historia.</h1>
+<p>Compra, vende o intercambia prendas usadas en Ecuador, con medidas claras y pago protegido (simulado).</p>
+<a href="#catalogo"><button>Ver prendas</button></a>
+<div class="riel" aria-hidden="true"><div class="p" style="background:#d92d3a"></div><div class="p" style="background:#fff"></div><div class="p" style="background:#19a368"></div><div class="p" style="background:#ff8a8f"></div></div>
+</header>
+
+<section id="catalogo">
+<h2>Encuentra tu prenda</h2>
+<div class="f">
+<select id="fc" aria-label="Categoría"><option value="">Toda categoría</option><option>Chaquetas</option><option>Camisetas</option><option>Vestidos</option><option>Lotes</option></select>
+<select id="ft" aria-label="Talla"><option value="">Toda talla</option><option>S</option><option>M</option><option>L</option><option>S a L</option></select>
+<select id="fu" aria-label="Ciudad"><option value="">Toda ciudad</option><option>Quito</option><option>Guayaquil</option><option>Cuenca</option></select>
+<input id="fp" type="number" min="1" placeholder="Precio máximo $">
+</div>
+<div class="g" id="lista"></div>
+</section>
+<dialog id="det"></dialog>
+
+<section id="pedido" class="alt">
+<h2>Tu pedido, paso a paso</h2>
+<div id="ped">Todavía no tienes pedidos. Elige una prenda en el catálogo.</div>
+</section>
+
+<section id="vender">
+<h2>Publica una prenda o un lote</h2>
+<form class="g" id="pub">
+<input name="n" required placeholder="Título (ej. Chaqueta de jean)">
+<select name="c" aria-label="Categoría"><option>Chaquetas</option><option>Camisetas</option><option>Vestidos</option><option>Lotes</option></select>
+<select name="t" aria-label="Talla o rango"><option>S</option><option>M</option><option>L</option><option>S a L</option></select>
+<select name="u" aria-label="Ciudad"><option>Quito</option><option>Guayaquil</option><option>Cuenca</option></select>
+<input name="p" type="number" min="1" required placeholder="Precio en USD">
+<select name="neg" aria-label="Tipo de precio"><option value="">Precio fijo</option><option value="1">Negociable</option></select>
+<select name="e" aria-label="Estado"><option>Nuevo con etiqueta</option><option>Nuevo sin etiqueta</option><option>Como nuevo</option><option>Buen estado</option><option>Aceptable</option></select>
+<input name="m" required placeholder="Medidas reales (pecho, largo…)">
+<input name="d" required placeholder="Defectos (o «ninguno»)">
+<label>Foto actual (JPG o PNG, máx. 2 MB)<input name="foto" type="file" accept="image/jpeg,image/png" required></label>
+<button>Publicar</button>
+</form>
+<p class="msg" id="mp" role="status"></p>
+</section>
+
+<section id="cuenta" class="alt">
+<h2>Tu cuenta y tus medidas</h2>
+<p>Verifica correo y teléfono para comprar o publicar. Las medidas son opcionales y privadas.</p>
+<form class="g" id="reg">
+<input type="email" required placeholder="Correo" autocomplete="off">
+<input type="password" required minlength="8" placeholder="Contraseña (8 o más)" autocomplete="new-password">
+<input type="tel" required pattern="09[0-9]{8}" placeholder="Celular 09XXXXXXXX">
+<input type="number" min="100" max="230" placeholder="Altura (cm)">
+<input type="number" min="30" max="250" placeholder="Peso (kg)">
+<input type="number" min="40" max="200" placeholder="Cintura (cm)">
+<input type="number" min="50" max="200" placeholder="Cadera (cm)">
+<button class="v" id="br">Crear cuenta y verificar</button>
+</form>
+<p class="msg" id="mr" role="status"></p>
+</section>
+
+<section id="confianza">
+<h2>Compra y vende con confianza</h2>
+<div class="g">
+<div class="item" style="--c:var(--ro)"><h3>Devoluciones</h3>Puedes reclamar si la prenda es distinta, tiene daños no informados o llega incompleta. Adjunta evidencia; el reembolso exige verificar el retorno. El costo del retorno depende del motivo. Tus derechos legales se mantienen.</div>
+<div class="item" style="--c:var(--az)"><h3>Encuentros seguros</h3>Elige lugares públicos y concurridos. No pagues fuera de la app ni compartas claves. Puedes cancelar, bloquear o reportar.</div>
+<div class="item" style="--c:var(--ve)"><h3>Inspección opcional</h3>Comprador y vendedor acuerdan fecha, lugar y costo. Una revisión entre las partes no es una certificación profesional.</div>
+<div class="item" style="--c:var(--ro)"><h3>Reputación</h3>De una a cinco estrellas, solo después de una operación completada. La verificación y las reseñas reducen riesgos, no los eliminan.</div>
+</div>
+</section>
+<footer><b>Ropero</b>, proyecto académico (Instituto Yavirac, 2026)</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let ok=false,o=null;
+const P=[['Chaqueta de jean','Chaquetas','M','Quito',25,1,'Buen estado','Pecho 104 cm, largo 64 cm','Leve desgaste en puños','var(--az)'],
+['Vestido floral','Vestidos','S','Cuenca',18,0,'Como nuevo','Cintura 68 cm, largo 95 cm','Ninguno','var(--ro)'],
+['Camiseta deportiva','Camisetas','L','Guayaquil',8,1,'Buen estado','Pecho 110 cm, largo 72 cm','Estampado algo gastado','var(--ve)'],
+['Lote de 5 camisetas','Lotes','S a L','Quito',30,1,'Aceptable','Tallas S, M y L','Una con mancha pequeña','var(--ro)']]
+.map(a=>({n:a[0],c:a[1],t:a[2],u:a[3],p:a[4],neg:a[5],e:a[6],m:a[7],d:a[8],col:a[9]}));
+function pintar(){
+const max=+$('#fp').value||1e9;
+const h=P.map((x,i)=>(!x.v&&(!fc.value||x.c==fc.value)&&(!ft.value||x.t==ft.value)&&(!fu.value||x.u==fu.value)&&x.p<=max)?`<article class="item" style="--c:${x.col}">${x.img?`<img src="${x.img}" alt="" style="width:100%;height:140px;object-fit:cover">`:'<div class="p"></div>'}<h3>${esc(x.n)}</h3><p>Talla ${x.t}, ${x.u}<br><b>$${x.p}</b> ${x.neg?'negociable':'precio fijo'}</p><button onclick="ver(${i})">Ver detalle</button></article>`:'').join('');
+$('#lista').innerHTML=h||'No hay prendas con esos filtros. Prueba con otra talla o ciudad.';
+}
+['fc','ft','fu','fp'].forEach(id=>$('#'+id).oninput=pintar);
+function ver(i){
+const x=P[i];
+$('#det').innerHTML=`<h3>${esc(x.n)}</h3><p>${x.e}<br>Medidas: ${esc(x.m)}<br>Defectos: ${esc(x.d)}<br>Vendedor de ejemplo verificado</p>
+<p><small>Devolución: admite reclamo con evidencia si no coincide con la publicación.</small></p>
+${x.neg?`<div class="f"><input id="of" type="number" min="1" placeholder="Tu oferta $"><button onclick="ofertar(${i})">Ofertar</button></div>`:''}
+<div class="f"><button class="v" onclick="pedir(${i},${x.p})">Comprar por $${x.p}</button><button onclick="pedir(${i},0)">Proponer intercambio</button><button onclick="det.close()">Cerrar</button></div><p class="msg" id="md" role="status"></p>`;
+det.showModal();
+}
+function ofertar(i){
+const v=+$('#of').value,x=P[i];
+if(!(v>0)){md.textContent='Escribe un monto mayor que cero.';return}
+if(v>=x.p*.8)md.innerHTML=`Oferta aceptada (simulación). <button class="v" onclick="pedir(${i},${v})">Comprar por $${v}</button>`;
+else md.textContent=`El vendedor contraoferta $${Math.ceil(x.p*.9)}.`;
+}
+function pedir(i,precio){
+if(!ok){md.innerHTML='Primero <a href="#cuenta" onclick="det.close()">crea y verifica tu cuenta</a>.';return}
+if(o&&!o.fin){md.textContent='Termina tu pedido actual antes de crear otro.';return}
+P[i].v=1;o={n:P[i].n,p:precio,k:0,r:0};det.close();pintar();seguir();location.hash='pedido';
+}
+function seguir(){
+const t=!o.p,claim=o.r;
+const pasos=claim?['En disputa','Devolución autorizada','En tránsito','Recibida',t?'Intercambio anulado':'Reembolsado']:[t?'Intercambio aceptado':'Pago retenido','Despachado','Entrega verificada','Completado'];
+const btn=claim?['Autorizar devolución','Registrar guía de retorno','Verificar recepción',t?'Cerrar caso':'Simular reembolso']:[t?'Registrar guías de ambos envíos':'Registrar guía y despachar',t?'Verificar ambas entregas':'Verificar entrega',t?'Confirmar intercambio':'Confirmar y liberar pago'];
+o.fin=o.k==pasos.length-1;
+ped.innerHTML=`<p><b>${esc(o.n)}</b>, ${t?'intercambio con dos envíos':'$'+o.p}</p><ol>${pasos.map((s,j)=>`<li class="s ${j<=o.k?'on':''}">${s}</li>`).join('')}</ol>
+${!claim&&o.k==1?'<p><label><input type="checkbox" id="dir"> Simular que la dirección de entrega no coincide</label></p>':''}
+${!claim&&o.k==2?'<p>Tienes 2 días para confirmar o reclamar.</p><div class="f"><select id="mot" aria-label="Motivo"><option value="">Motivo del reclamo</option><option>Prenda distinta</option><option>Talla diferente</option><option>Daño no informado</option><option>Incompleto</option></select><label>Evidencia <input type="file" id="ev" accept="image/*"></label><button onclick="reclamar()">Abrir reclamo</button></div>':''}
+${o.fin?(claim?'<p>Caso cerrado.</p>':'<div class="f">Califica a la otra persona: '+[1,2,3,4,5].map(n=>`<button class="v" onclick="this.parentNode.textContent='Gracias: ${n} de 5 estrellas.'">${n} ★</button>`).join('')+'</div>'):`<button class="v" onclick="avanzar()">${btn[o.k]}</button>`}<p class="msg" id="mo" role="status"></p>`;
+}
+function avanzar(){
+if($('#dir')?.checked){mo.textContent='La dirección no coincide: el pago sigue retenido y el caso pasa a revisión.';return}
+o.k++;seguir();
+}
+function reclamar(){
+if(!mot.value||!ev.files.length){mo.textContent='Elige un motivo y adjunta una foto como evidencia.';return}
+o.r=1;o.k=0;seguir();mo.textContent='Reclamo abierto: la liberación queda bloqueada.';
+}
+reg.onsubmit=e=>{e.preventDefault();ok=true;mr.textContent='Cuenta verificada (simulación). Ya puedes comprar y publicar.';br.textContent='Actualizar mis datos'};
+pub.onsubmit=e=>{
+e.preventDefault();
+if(!ok){mp.innerHTML='Primero <a href="#cuenta">crea y verifica tu cuenta</a>.';return}
+const d=Object.fromEntries(new FormData(pub)),f=d.foto;
+if(!/^image\/(jpeg|png)$/.test(f.type)||f.size>2097152){mp.textContent='Usa una foto JPG o PNG de hasta 2 MB.';return}
+P.push({...d,p:+d.p,neg:!!d.neg,col:'var(--ve)',img:URL.createObjectURL(f)});pub.reset();pintar();mp.textContent='Prenda publicada. Ya aparece en el catálogo.';
+};
+pintar();
+function ruta(){
+const v=[...document.querySelectorAll('header,section')];
+const id=v.some(s=>'#'+s.id==location.hash)?location.hash.slice(1):'inicio';
+v.forEach(s=>s.classList.toggle('oculto',s.id!=id));
+document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(det.open)det.close();
+requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}));
+}
+addEventListener('hashchange',ruta);ruta();
+</script>
+</body>
+</html>
