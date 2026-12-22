@@ -1,34 +1,50 @@
-# Metodologia
+# Ropero
 
-# PROYECTO ROPERO
+Prototipo web para comprar, vender e intercambiar ropa usada en Ecuador.
 
-## Descripción
-ROPERO es un proyecto desarrollado durante el semestre académico. Este repositorio contiene la documentación, prototipos, diagramas UML y demás archivos correspondientes al desarrollo del proyecto.
+Proyecto académico, Instituto Superior Tecnológico de Turismo y Patrimonio Yavirac (2026).
+Asignatura: Metodologías de Desarrollo de Software. Docente: MSc. Diego Yánez.
 
-## Integrantes
-- Carrera Josue
-- Puli Alex
-- Rubi Rivera
+## Equipo
 
-## Contenido del repositorio
-- **documentos/**: formatos y plan financiero.
-- **prototipo/**: prototipo de cuatro pantallas.
-- **uml/**: diagramas de casos de uso, secuencia y actividad.
+| Integrante | Rol |
+|---|---|
+| Josué Cabrera | Scrum Master / Developer |
+| Alex Puli | Product Owner / Developer |
+| Rubí Rivera | Developer / Documentación |
 
-## Tecnologías y herramientas
-- HTML
-- UML
-- PlantUML
-- Git
-- GitHub
+## Cómo abrirlo
 
-## Cómo visualizar el proyecto
+1. Descarga `ropero.html` (o `index.html`, si lo renombraste).
+2. Ábrelo en un navegador actualizado. No requiere instalación ni servidor.
 
-### Prototipo
-Abrir el archivo HTML ubicado en la carpeta `prototipo/` utilizando un navegador web.
+La conexión a internet solo se usa para cargar las tipografías.
 
-### Diagramas UML
-Abrir los archivos `.puml` de la carpeta `uml/` utilizando una herramienta compatible con PlantUML.
+## Páginas
 
-## Objetivo
-Mantener un registro organizado de los avances y aportaciones de los integrantes durante el semestre.
+- **Inicio:** presentación de la plataforma.
+- **Catálogo:** filtros por categoría, talla, ciudad y precio; detalle, ofertas e intercambio.
+- **Vender:** publicación de prendas y lotes con estado, medidas, defectos y foto.
+- **Mi pedido:** estados del pedido, pago protegido y reclamo con evidencia.
+- **Mi cuenta:** registro y medidas corporales opcionales.
+- **Seguridad:** devoluciones, encuentros seguros, inspección y reputación.
+
+## Cómo probarlo
+
+1. En **Mi cuenta**, registra datos inventados (no uses contraseñas reales).
+2. En **Catálogo**, abre una prenda y cómprala o propón un intercambio.
+3. En **Mi pedido**, avanza los estados o abre un reclamo antes de confirmar.
+4. En **Vender**, publica una prenda y revisa que aparezca en el catálogo.
+
+## Tecnologías
+
+HTML, CSS y JavaScript en un solo archivo, sin framework, servidor ni base de datos.
+
+## Limitaciones
+
+- Pagos, envíos y verificación de cuenta son simulados.
+- Los datos se pierden al recargar la página.
+- No incluye inicio ni cierre de sesión, ni panel de administración.
+- La inspección, los reportes, los bloqueos y los comentarios no están implementados por completo.
+- Los SVG para Figma son maquetas estáticas, sin interacción.
+- Faltan pruebas documentadas en navegadores y dispositivos.
