@@ -1,0 +1,26 @@
+@startuml
+start
+:Comprador confirma pedido;
+:Validar disponibilidad;
+if (¿Disponible?) then (Sí)
+ :Crear pedido pendiente;
+ :Registrar pago simulado;
+ :Vendedor despacha;
+ :Registrar guía;
+ :Verificar entrega;
+ if (¿Entrega verificada?) then (Sí)
+  :Abrir ventana de confirmación;
+  if (¿Reclamo abierto?) then (Sí)
+   :Retener operación;
+   :Administrador revisa y resuelve;
+  else (No)
+   :Marcar operación como liberable;
+  endif
+ else (No)
+  :Mantener seguimiento;
+ endif
+else (No)
+ :Informar indisponibilidad;
+endif
+stop
+@enduml

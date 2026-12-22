@@ -1,0 +1,16 @@
+@startuml
+actor Comprador
+participant "Interfaz web" as UI
+participant "API Ropero" as API
+database "Base de datos" as DB
+participant "Pago simulado" as Pago
+Comprador -> UI : Confirma pedido
+UI -> API : POST /pedidos
+API -> DB : Validar stock y crear pedido
+DB --> API : Pedido pendiente
+API -> Pago : Registrar transacción ficticia
+Pago --> API : Resultado simulado
+API -> DB : Guardar estado
+API --> UI : Confirmación y código
+UI --> Comprador : Mostrar resumen
+@enduml

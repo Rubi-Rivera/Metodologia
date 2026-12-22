@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Visitante
+actor Comprador
+actor Vendedor
+actor Administrador
+rectangle Ropero {
+ usecase "Registrarse / iniciar sesión" as U1
+ usecase "Gestionar perfil y medidas" as U2
+ usecase "Consultar catálogo y filtros" as U3
+ usecase "Publicar / editar prendas" as U4
+ usecase "Crear pedido" as U5
+ usecase "Registrar pago simulado" as U6
+ usecase "Consultar seguimiento" as U7
+ usecase "Solicitar reclamo/devolución" as U8
+ usecase "Moderar usuarios y publicaciones" as U9
+}
+Visitante --> U1
+Comprador --> U2
+Comprador --> U3
+Comprador --> U5
+Comprador --> U6
+Comprador --> U7
+Comprador --> U8
+Vendedor --> U1
+Vendedor --> U2
+Vendedor --> U4
+Vendedor --> U7
+Administrador --> U9
+U5 .> U6 : <<include>>
+@enduml
